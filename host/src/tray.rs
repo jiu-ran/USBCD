@@ -144,18 +144,22 @@ fn show_about() {
                  Du darfst es benutzen, weitergeben und verändern.",
                 "USBCD is free software under the GNU General Public License v3.0 or later. \
                  You may use, share and change it.",
+                "USBCD 是基于 GNU 通用公共许可证 v3.0 或更高版本发布的自由软件。\
+                 你可以自由使用、分享和修改它。",
             ),
             tr(
                 "USBCD wird ohne jede Gewährleistung bereitgestellt, soweit das Gesetz es zulässt.",
                 "USBCD comes with no warranty, to the extent permitted by law.",
+                "在法律允许的范围内，USBCD 不提供任何担保。",
             ),
-            tr("Quellcode:", "Source code:"),
+            tr("Quellcode:", "Source code:", "源代码："),
             tr(
                 "Lizenztexte (auch der mitgelieferten Komponenten) jetzt öffnen?",
                 "Open the license texts (including the bundled components) now?",
+                "是否立即打开许可证文件（含内置第三方组件）？",
             ),
         );
-        let (t, c) = (wide(&text), wide(tr("Über USBCD", "About USBCD")));
+        let (t, c) = (wide(&text), wide(tr("Über USBCD", "About USBCD", "关于 USBCD")));
         let r = unsafe {
             MessageBoxW(
                 null_mut(),
@@ -288,19 +292,19 @@ unsafe fn quality_menu(cfg: &crate::config::Config) -> HMENU {
         quality,
         check(!max && cfg.bitrate_mbps > 0 && cfg.bitrate_mbps <= 12),
         ID_Q_LOW,
-        tr("Sparsam (10 Mbit/s)", "Data saver (10 Mbit/s)"),
+        tr("Sparsam (10 Mbit/s)", "Data saver (10 Mbit/s)", "省流（10 Mbit/s）"),
     );
     append(
         quality,
         check(!max && cfg.bitrate_mbps == 0),
         ID_Q_STD,
-        tr("Standard (automatisch)", "Standard (automatic)"),
+        tr("Standard (automatisch)", "Standard (automatic)", "标准（自动）"),
     );
     append(
         quality,
         check(!max && cfg.bitrate_mbps > 12),
         ID_Q_HIGH,
-        tr("Hoch (40 Mbit/s)", "High (40 Mbit/s)"),
+        tr("Hoch (40 Mbit/s)", "High (40 Mbit/s)", "高画质（40 Mbit/s）"),
     );
     append(
         quality,
@@ -309,6 +313,7 @@ unsafe fn quality_menu(cfg: &crate::config::Config) -> HMENU {
         tr(
             "Maximal (gleichbleibende Qualität, für starke PCs)",
             "Maximum (constant quality, for powerful PCs)",
+            "最高（恒定画质，适合高配电脑）",
         ),
     );
     append(quality, MF_SEPARATOR, 0, "");
@@ -319,6 +324,7 @@ unsafe fn quality_menu(cfg: &crate::config::Config) -> HMENU {
         tr(
             "Standbilder verlustfrei (exakte Farben, für starke PCs)",
             "Lossless still images (exact colours, for powerful PCs)",
+            "静止画面无损（精准色彩，适合高配电脑）",
         ),
     );
     quality
@@ -330,11 +336,16 @@ unsafe fn pen_pressure_menu(cfg: &crate::config::Config) -> HMENU {
     for (i, (curve, label)) in PEN_CURVES
         .iter()
         .zip([
-            tr("Weich (wenig Kraft nötig)", "Soft (little force needed)"),
-            tr("Linear (Standard)", "Linear (default)"),
+            tr(
+                "Weich (wenig Kraft nötig)",
+                "Soft (little force needed)",
+                "轻柔（轻按即可）",
+            ),
+            tr("Linear (Standard)", "Linear (default)", "线性（默认）"),
             tr(
                 "Hart (feiner bei leichtem Druck)",
                 "Firm (finer at light pressure)",
+                "偏硬（轻压更细腻）",
             ),
         ])
         .enumerate()
@@ -358,8 +369,13 @@ unsafe fn pen_button_menu(cfg: &crate::config::Config) -> HMENU {
             tr(
                 "Rechtsklick (Standard, auch per Klick in der Luft)",
                 "Right-click (default, also by clicking in the air)",
+                "右键（默认，悬停时点击也生效）",
             ),
-            tr("Radierer, solange gedrückt", "Eraser while held"),
+            tr(
+                "Radierer, solange gedrückt",
+                "Eraser while held",
+                "按住时作为橡皮擦",
+            ),
         ])
         .enumerate()
     {
@@ -423,8 +439,8 @@ unsafe fn devices_menu(cfg: &crate::config::Config) -> HMENU {
             entries.push((
                 format!(
                     "{} {name} – {}",
-                    tr("Neu:", "New:"),
-                    tr("als Bildschirm verwenden", "use as screen")
+                    tr("Neu:", "New:", "新设备："),
+                    tr("als Bildschirm verwenden", "use as screen", "用作屏幕")
                 ),
                 MF_STRING,
                 serial,
@@ -437,7 +453,7 @@ unsafe fn devices_menu(cfg: &crate::config::Config) -> HMENU {
         let label = if d.use_as_display {
             d.name.clone()
         } else {
-            format!("{} ({})", d.name, tr("nie verwenden", "never use"))
+            format!("{} ({})", d.name, tr("nie verwenden", "never use", "永不使用"))
         };
         entries.push((
             label,
@@ -455,6 +471,7 @@ unsafe fn devices_menu(cfg: &crate::config::Config) -> HMENU {
             tr(
                 "Noch keine Geräte angeschlossen",
                 "No devices connected yet",
+                "尚未连接任何设备",
             ),
         );
     }
@@ -487,13 +504,23 @@ unsafe fn show_menu(hwnd: HWND) {
             m,
             MF_STRING,
             ID_UPDATE,
-            &tr("Update auf {v} installieren …", "Install update {v} …").replace("{v}", &r.version),
+            &tr(
+                "Update auf {v} installieren …",
+                "Install update {v} …",
+                "安装更新 {v} …",
+            )
+            .replace("{v}", &r.version),
         );
         append(
             m,
             MF_STRING,
             ID_NOTES_NEW,
-            &tr("Was ist neu in {v}?", "What's new in {v}?").replace("{v}", &r.version),
+            &tr(
+                "Was ist neu in {v}?",
+                "What's new in {v}?",
+                "{v} 版本更新内容",
+            )
+            .replace("{v}", &r.version),
         );
     }
     append(m, MF_SEPARATOR, 0, "");
@@ -501,43 +528,51 @@ unsafe fn show_menu(hwnd: HWND) {
         m,
         MF_STRING,
         ID_LAUNCH,
-        tr("Auf dem Tablet anzeigen", "Show on tablet"),
+        tr("Auf dem Tablet anzeigen", "Show on tablet", "在平板上显示"),
     );
     append(
         m,
         MF_STRING | MF_POPUP,
         devices as usize,
-        tr("Geräte", "Devices"),
+        tr("Geräte", "Devices", "设备"),
     );
     append(
         m,
         check(cfg.audio_enabled),
         ID_AUDIO,
-        tr("Ton zum Tablet übertragen", "Send sound to tablet"),
+        tr("Ton zum Tablet übertragen", "Send sound to tablet", "传输声音到平板"),
     );
     append(
         m,
         check(cfg.tablet_input),
         ID_INPUT,
-        tr("Touch und Stift am Tablet", "Touch and pen on the tablet"),
+        tr(
+            "Touch und Stift am Tablet",
+            "Touch and pen on the tablet",
+            "平板触控与手写笔",
+        ),
     );
     append(
         m,
         MF_STRING | MF_POPUP,
         pen as usize,
-        tr("Stiftdruck", "Pen pressure"),
+        tr("Stiftdruck", "Pen pressure", "手写笔压感"),
     );
     append(
         m,
         MF_STRING | MF_POPUP,
         pen_btn as usize,
-        tr("Seitentaste des Stifts", "Pen side button"),
+        tr("Seitentaste des Stifts", "Pen side button", "手写笔侧键"),
     );
     append(
         m,
         check(cfg.show_stats),
         ID_STATS,
-        tr("Info-Anzeige auf dem Tablet", "Info overlay on the tablet"),
+        tr(
+            "Info-Anzeige auf dem Tablet",
+            "Info overlay on the tablet",
+            "在平板上显示状态信息",
+        ),
     );
     append(
         m,
@@ -546,13 +581,18 @@ unsafe fn show_menu(hwnd: HWND) {
         tr(
             "Tablet mit dem PC-Bildschirm aus- und einschalten",
             "Turn tablet off and on with the PC screen",
+            "随电脑屏幕同步息屏/亮屏",
         ),
     );
     append(
         m,
         check(cfg.webcam),
         ID_WEBCAM,
-        tr("Kamera des Tablets als Webcam", "Tablet camera as webcam"),
+        tr(
+            "Kamera des Tablets als Webcam",
+            "Tablet camera as webcam",
+            "将平板相机用作电脑摄像头",
+        ),
     );
     // Auswahl nur, wenn das verbundene Tablet mehr als eine passende Kamera hat
     let (cams, current_cam) = crate::camera::cameras();
@@ -562,7 +602,7 @@ unsafe fn show_menu(hwnd: HWND) {
             m,
             MF_STRING | MF_POPUP,
             sub as usize,
-            tr("Kamera für die Webcam", "Camera for the webcam"),
+            tr("Kamera für die Webcam", "Camera for the webcam", "摄像头选择"),
         );
     }
     append(
@@ -572,6 +612,7 @@ unsafe fn show_menu(hwnd: HWND) {
         tr(
             "„Nicht stören“ auf dem Tablet, solange es Monitor ist",
             "“Do not disturb” on the tablet while it is a monitor",
+            "用作副屏时在平板开启“勿扰模式”",
         ),
     );
     // wirkt nur, wenn der Ton zum Tablet geht
@@ -587,6 +628,7 @@ unsafe fn show_menu(hwnd: HWND) {
         tr(
             "Lautstärketasten des Tablets regeln den Tablet-Lautsprecher",
             "Tablet volume buttons control the tablet speakers",
+            "平板音量键控制平板扬声器音量",
         ),
     );
     append(
@@ -594,11 +636,16 @@ unsafe fn show_menu(hwnd: HWND) {
         MF_STRING,
         ID_PAUSE,
         if crate::state::paused() {
-            tr("Tablet wieder einschalten", "Switch tablet back on")
+            tr(
+                "Tablet wieder einschalten",
+                "Switch tablet back on",
+                "重新开启平板",
+            )
         } else {
             tr(
                 "Tablet ausschalten (Bild und Ton)",
                 "Switch tablet off (picture and sound)",
+                "关闭平板（画面与声音）",
             )
         },
     );
@@ -606,13 +653,13 @@ unsafe fn show_menu(hwnd: HWND) {
         m,
         MF_STRING | MF_POPUP,
         quality as usize,
-        tr("Bildqualität", "Picture quality"),
+        tr("Bildqualität", "Picture quality", "画质"),
     );
     append(
         m,
         MF_STRING | MF_POPUP,
         bright as usize,
-        tr("Tablet-Helligkeit", "Tablet brightness"),
+        tr("Tablet-Helligkeit", "Tablet brightness", "平板亮度"),
     );
     append(m, MF_SEPARATOR, 0, "");
     append(
@@ -622,19 +669,24 @@ unsafe fn show_menu(hwnd: HWND) {
         tr(
             "Soundeinstellungen (USBCD Tablet Lautsprecher wählen) …",
             "Sound settings (choose USBCD Tablet Speakers) …",
+            "声音设置（选择 USBCD 平板扬声器）…",
         ),
     );
     append(
         m,
         MF_STRING,
         ID_DISPLAY,
-        tr("Anzeigeeinstellungen …", "Display settings …"),
+        tr("Anzeigeeinstellungen …", "Display settings …", "显示设置 …"),
     );
     append(
         m,
         MF_STRING,
         ID_FOLDER,
-        tr("Einstellungen und Log öffnen", "Open settings and log"),
+        tr(
+            "Einstellungen und Log öffnen",
+            "Open settings and log",
+            "打开设置与日志",
+        ),
     );
     append(
         m,
@@ -643,6 +695,7 @@ unsafe fn show_menu(hwnd: HWND) {
         tr(
             "Beim Anmelden automatisch starten",
             "Start automatically at sign-in",
+            "登录时自动启动",
         ),
     );
     append(
@@ -652,6 +705,7 @@ unsafe fn show_menu(hwnd: HWND) {
         tr(
             "Automatisch nach Updates suchen",
             "Check for updates automatically",
+            "自动检查更新",
         ),
     );
     append(m, MF_SEPARATOR, 0, "");
@@ -659,12 +713,31 @@ unsafe fn show_menu(hwnd: HWND) {
         m,
         MF_STRING,
         ID_NOTES,
-        &tr("Was ist neu in {v}?", "What's new in {v}?")
-            .replace("{v}", env!("CARGO_PKG_VERSION")),
+        &tr(
+            "Was ist neu in {v}?",
+            "What's new in {v}?",
+            "{v} 版本更新内容",
+        )
+        .replace("{v}", env!("CARGO_PKG_VERSION")),
     );
-    append(m, MF_STRING, ID_SUPPORT, tr("USBCD unterstützen", "Support USBCD"));
-    append(m, MF_STRING, ID_ABOUT, tr("Über USBCD …", "About USBCD …"));
-    append(m, MF_STRING, ID_QUIT, tr("USBCD beenden", "Quit USBCD"));
+    append(
+        m,
+        MF_STRING,
+        ID_SUPPORT,
+        tr("USBCD unterstützen", "Support USBCD", "支持 USBCD"),
+    );
+    append(
+        m,
+        MF_STRING,
+        ID_ABOUT,
+        tr("Über USBCD …", "About USBCD …", "关于 USBCD …"),
+    );
+    append(
+        m,
+        MF_STRING,
+        ID_QUIT,
+        tr("USBCD beenden", "Quit USBCD", "退出 USBCD"),
+    );
 
     apply_menu_theme(hwnd);
     SetForegroundWindow(hwnd);
@@ -895,10 +968,11 @@ fn toggle_webcam() {
     if !on {
         crate::notify::once(
             "camon",
-            tr("Webcam ausgeschaltet", "Webcam turned off"),
+            tr("Webcam ausgeschaltet", "Webcam turned off", "摄像头已关闭"),
             tr(
                 "Die USBCD-Kamera ist aus Windows entfernt.",
                 "The USBCD camera has been removed from Windows.",
+                "已从 Windows 中移除 USBCD 虚拟摄像头。",
             ),
             std::time::Duration::ZERO,
         );
@@ -913,10 +987,15 @@ fn toggle_autostart() {
             set_autostart_known(false);
             crate::notify::once(
                 "autostart",
-                tr("Autostart ausgeschaltet", "Autostart turned off"),
+                tr(
+                    "Autostart ausgeschaltet",
+                    "Autostart turned off",
+                    "开机自启已关闭",
+                ),
                 tr(
                     "USBCD startet nicht mehr automatisch beim Anmelden.",
                     "USBCD no longer starts automatically at sign-in.",
+                    "USBCD 将不再于登录时自动启动。",
                 ),
                 std::time::Duration::ZERO,
             );
@@ -926,17 +1005,26 @@ fn toggle_autostart() {
                     set_autostart_known(true);
                     crate::notify::once(
                         "autostart",
-                        tr("Autostart eingeschaltet", "Autostart turned on"),
+                        tr(
+                            "Autostart eingeschaltet",
+                            "Autostart turned on",
+                            "开机自启已开启",
+                        ),
                         tr(
                             "USBCD startet beim Anmelden automatisch.",
                             "USBCD now starts automatically at sign-in.",
+                            "USBCD 将于登录时自动启动。",
                         ),
                         std::time::Duration::ZERO,
                     );
                 }
                 Err(e) => crate::notify::once(
                     "autostart",
-                    tr("Autostart nicht möglich", "Autostart not possible"),
+                    tr(
+                        "Autostart nicht möglich",
+                        "Autostart not possible",
+                        "无法开启自启",
+                    ),
                     &format!("{e}"),
                     std::time::Duration::ZERO,
                 ),
@@ -1023,13 +1111,14 @@ unsafe extern "system" fn wndproc(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) 
         }
         WM_SHOW_INFO => {
             crate::notify::show(crate::notify::Toast {
-                title: tr("USBCD läuft", "USBCD is running").to_string(),
+                title: tr("USBCD läuft", "USBCD is running", "USBCD 正在运行").to_string(),
                 text: format!(
                     "{}\n{}",
                     status(),
                     tr(
                         "Menü: Klick auf das USBCD-Symbol in der Taskleiste.",
-                        "Menu: click the USBCD icon in the taskbar."
+                        "Menu: click the USBCD icon in the taskbar.",
+                        "菜单：点击任务栏托盘中的 USBCD 图标。",
                     )
                 ),
                 silent: true,
@@ -1149,12 +1238,17 @@ fn set_device(serial: &str, name: &str, use_it: bool) {
         crate::state::request_end_session();
         crate::notify::once(
             "device-choice",
-            tr("Gerät wird nicht verwendet", "Device will not be used"),
+            tr(
+                "Gerät wird nicht verwendet",
+                "Device will not be used",
+                "已忽略此设备",
+            ),
             &format!(
                 "{name}\n{}",
                 tr(
                     "Änderbar jederzeit im USBCD-Menü unter „Geräte“.",
-                    "You can change this anytime in the USBCD menu under “Devices”."
+                    "You can change this anytime in the USBCD menu under “Devices”.",
+                    "随时可在 USBCD 菜单的“设备”中更改。",
                 )
             ),
             std::time::Duration::ZERO,
@@ -1177,12 +1271,17 @@ fn handle_uri(uri: &str) {
             }
             Err(e) => crate::notify::once(
                 "failed",
-                crate::i18n::tr("USBCD: Erweitern fehlgeschlagen", "USBCD: extending failed"),
+                crate::i18n::tr(
+                    "USBCD: Erweitern fehlgeschlagen",
+                    "USBCD: extending failed",
+                    "USBCD：扩展屏幕失败",
+                ),
                 &format!(
                     "{e:#}\n{}",
                     crate::i18n::tr(
                         "Bitte Windows-Taste + P drücken und „Erweitern“ wählen.",
-                        "Please press Windows key + P and choose “Extend”."
+                        "Please press Windows key + P and choose “Extend”.",
+                        "请按 Win + P 并选择“扩展”。"
                     )
                 ),
                 std::time::Duration::from_secs(30),

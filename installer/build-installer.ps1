@@ -22,10 +22,12 @@
 #   $env:USBCD_SIGN_CERT_THUMBPRINT = '<SHA1-Fingerabdruck im Zertifikatspeicher>'
 
 param(
-    [switch]$Refresh,     # Abhängigkeiten neu herunterladen (übernimmt neue Prüfsummen)
-    [switch]$UpdateDeps   # geänderte Prüfsummen bewusst übernehmen
+    [switch]$Refresh,        # Abhängigkeiten neu herunterladen (übernimmt neue Prüfsummen)
+    [switch]$UpdateDeps,     # geänderte Prüfsummen bewusst übernehmen
+    [switch]$NonInteractive  # kein Read-Host / Explorer (z. B. CI)
 )
 if ($Refresh) { $UpdateDeps = $true }
+if ($env:CI -eq 'true' -or $env:GITHUB_ACTIONS -eq 'true') { $NonInteractive = $true }
 $ErrorActionPreference = 'Stop'
 Start-Transcript -Path (Join-Path (Split-Path -Parent $PSCommandPath) 'build.log') -Force | Out-Null
 # Bei Fehlern Fenster offen lassen, damit die Meldung lesbar bleibt
@@ -33,7 +35,7 @@ trap {
     Write-Host "`nFEHLER: $_" -ForegroundColor Red
     Write-Host "Protokoll: installer\build.log"
     Stop-Transcript | Out-Null
-    Read-Host 'Enter zum Schließen'
+    if (-not $NonInteractive) { Read-Host 'Enter zum Schließen' }
     exit 1
 }
 $ProgressPreference = 'SilentlyContinue'
@@ -312,6 +314,8 @@ if ($gradleOk -and (Test-Path $apk)) {
     $vc = (Select-String -Path (Join-Path $android 'app\build.gradle.kts') -Pattern 'versionCode\s*=\s*(\d+)').Matches[0].Groups[1].Value
     Set-Content "$deps\USBCD.apk.version" $vc -Encoding ASCII
     Write-Host "   App gebaut (versionCode $vc)"
+} elseif ($NonInteractive) {
+    throw 'Tablet-App (APK) konnte nicht gebaut werden'
 } else {
     Write-Warning '   App konnte nicht gebaut werden – Setup entsteht ohne App (Android Studio öffnen und einmal synchronisieren?)'
 }
@@ -460,5 +464,7 @@ if ($updRaw) {
 
 Write-Host "`nFertig: $out" -ForegroundColor Green
 Stop-Transcript | Out-Null
-explorer.exe (Join-Path $here 'Output')
-Read-Host 'Enter zum Schließen'
+if (-not $NonInteractive) {
+    explorer.exe (Join-Path $here 'Output')
+    Read-Host 'Enter zum Schließen'
+}

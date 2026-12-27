@@ -1,0 +1,86 @@
+name: Build Windows Installer (zh-CN)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-installer-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build USBCD Setup (Windows + Android APK)
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Java 17 (for Android APK build)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Ensure Inno Setup 6.6+
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          function Get-IsccVer {
+            foreach ($p in @(
+              "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe",
+              "$env:ProgramFiles\Inno Setup 6\ISCC.exe",
+              "${env:ProgramFiles(x86)}\Inno Setup 7\ISCC.exe"
+            )) {
+              if (Test-Path $p) {
+                $v = (Get-Item $p).VersionInfo.ProductVersion
+                if ($v -match '(\d+)\.(\d+)\.(\d+)') {
+                  return [version]::new([int]$Matches[1], [int]$Matches[2], [int]$Matches[3])
+                }
+              }
+            }
+            return $null
+          }
+          $ver = Get-IsccVer
+          Write-Host "Pre-installed Inno Setup version: $ver"
+          if (-not $ver -or $ver -lt [version]'6.6.0') {
+            Write-Host "Installing latest Inno Setup from jrsoftware.org..."
+            $installer = Join-Path $env:TEMP 'innosetup-latest.exe'
+            Invoke-WebRequest -Uri 'https://jrsoftware.org/download.php/is.exe' -OutFile $installer -UseBasicParsing
+            Start-Process -FilePath $installer -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/SP-' -Wait
+            $ver = Get-IsccVer
+            Write-Host "Installed Inno Setup version: $ver"
+            if (-not $ver -or $ver -lt [version]'6.6.0') {
+              throw "Failed to install Inno Setup 6.6+ (found: $ver)"
+            }
+          }
+
+      - name: Build USBCD Setup installer
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\installer\build-installer.ps1 -NonInteractive
+
+      - name: Upload installer artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: USBCD-Setup-zh-CN
+          path: |
+            installer/Output/USBCD-Setup-*.exe
+            installer/deps/USBCD.apk
+          if-no-files-found: error
+
+      - name: Upload build log on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: installer/build.log
+          if-no-files-found: ignore

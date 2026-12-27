@@ -1,32 +1,53 @@
-//! Zweisprachigkeit: Deutsch, wenn Windows auf Deutsch eingestellt ist, sonst Englisch.
+//! Mehrsprachigkeit: Deutsch, Chinesisch (vereinfacht) oder Englisch – passend zu Windows.
 
 use std::sync::OnceLock;
 
-static GERMAN: OnceLock<bool> = OnceLock::new();
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Lang {
+    De,
+    En,
+    Zh,
+}
 
-pub fn is_german() -> bool {
-    *GERMAN.get_or_init(ui_is_german)
+static LANG: OnceLock<Lang> = OnceLock::new();
+
+pub fn current() -> Lang {
+    *LANG.get_or_init(detect_lang)
+}
+
+#[cfg_attr(not(windows), allow(dead_code))]
+pub fn is_chinese() -> bool {
+    current() == Lang::Zh
 }
 
 #[cfg(windows)]
-fn ui_is_german() -> bool {
-    // primäre Sprach-ID 0x07 = Deutsch (de-DE, de-AT, de-CH …)
+fn detect_lang() -> Lang {
+    // primäre Sprach-ID: 0x07 = Deutsch (de-DE, de-AT, de-CH …), 0x04 = Chinesisch (zh-CN …)
     let lang = unsafe { windows_sys::Win32::Globalization::GetUserDefaultUILanguage() };
-    lang & 0x3ff == 0x07
+    match lang & 0x3ff {
+        0x07 => Lang::De,
+        0x04 => Lang::Zh,
+        _ => Lang::En,
+    }
 }
 
 #[cfg(not(windows))]
-fn ui_is_german() -> bool {
-    std::env::var("LANG")
-        .map(|l| l.starts_with("de"))
-        .unwrap_or(false)
+fn detect_lang() -> Lang {
+    let l = std::env::var("LANG").unwrap_or_default().to_lowercase();
+    if l.starts_with("de") {
+        Lang::De
+    } else if l.starts_with("zh") {
+        Lang::Zh
+    } else {
+        Lang::En
+    }
 }
 
-/// Text in der Sprache von Windows.
-pub fn tr<'a>(de: &'a str, en: &'a str) -> &'a str {
-    if is_german() {
-        de
-    } else {
-        en
+/// Text in der Sprache von Windows (Deutsch, Englisch, Chinesisch).
+pub fn tr<'a>(de: &'a str, en: &'a str, zh: &'a str) -> &'a str {
+    match current() {
+        Lang::De => de,
+        Lang::En => en,
+        Lang::Zh => zh,
     }
 }

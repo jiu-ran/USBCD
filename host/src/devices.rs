@@ -122,19 +122,47 @@ fn free_mb(adb: &Adb, serial: &str) -> Option<u64> {
 fn install_hint(maker: &str, msg: &str, timed_out: bool) -> &'static str {
     let samsung = maker.contains("samsung");
     if storage_full(msg) {
-        tr("Auf dem Tablet ist nicht genug Speicher frei, um die USBCD-App zu installieren. Bitte in den Einstellungen unter „Speicher“ Platz schaffen, z. B. Apps, Fotos oder Videos löschen, und das Tablet neu anstecken.", "There is not enough free storage on the tablet to install the USBCD app. Please free up space in Settings under “Storage”, for example by deleting apps, photos or videos, and reconnect the tablet.")
+        tr(
+            "Auf dem Tablet ist nicht genug Speicher frei, um die USBCD-App zu installieren. Bitte in den Einstellungen unter „Speicher“ Platz schaffen, z. B. Apps, Fotos oder Videos löschen, und das Tablet neu anstecken.",
+            "There is not enough free storage on the tablet to install the USBCD app. Please free up space in Settings under “Storage”, for example by deleting apps, photos or videos, and reconnect the tablet.",
+            "平板可用存储空间不足，无法安装 USBCD 应用。请在设置中的“存储”里清理空间（例如删除应用、照片或视频）后重新插拔平板。",
+        )
     } else if msg.contains("UPDATE_INCOMPATIBLE") || msg.contains("SIGNATURES") {
-        tr("Die vorhandene USBCD-App passt nicht zu dieser Version. Bitte sie auf dem Tablet deinstallieren und das Tablet neu anstecken.", "The installed USBCD app does not match this version. Please uninstall it on the tablet and reconnect the tablet.")
+        tr(
+            "Die vorhandene USBCD-App passt nicht zu dieser Version. Bitte sie auf dem Tablet deinstallieren und das Tablet neu anstecken.",
+            "The installed USBCD app does not match this version. Please uninstall it on the tablet and reconnect the tablet.",
+            "平板上已安装的 USBCD 应用与当前版本不匹配。请先在平板上卸载旧版，然后重新插拔平板。",
+        )
     } else if timed_out && samsung {
-        tr("Das Tablet hat 5 Minuten lang nicht geantwortet. Bitte nachsehen, ob dort eine Abfrage offen ist, und „Auto Blocker“ ausschalten (Einstellungen → Sicherheit und Datenschutz → Auto Blocker), dort auch das automatische Wiedereinschalten. Danach das Tablet neu anstecken.", "The tablet did not respond for 5 minutes. Please check for an open prompt on it and turn off “Auto Blocker” (Settings → Security and privacy → Auto Blocker), including “Turn on automatically”. Then reconnect the tablet.")
+        tr(
+            "Das Tablet hat 5 Minuten lang nicht geantwortet. Bitte nachsehen, ob dort eine Abfrage offen ist, und „Auto Blocker“ ausschalten (Einstellungen → Sicherheit und Datenschutz → Auto Blocker), dort auch das automatische Wiedereinschalten. Danach das Tablet neu anstecken.",
+            "The tablet did not respond for 5 minutes. Please check for an open prompt on it and turn off “Auto Blocker” (Settings → Security and privacy → Auto Blocker), including “Turn on automatically”. Then reconnect the tablet.",
+            "平板 5 分钟内未响应。请检查平板是否有等待确认的弹窗，并关闭“自动拦截程序（Auto Blocker）”（设置 → 安全和隐私 → 自动拦截程序），同时关闭其中的“自动开启”，然后重新插拔平板。",
+        )
     } else if timed_out {
-        tr("Das Tablet hat 5 Minuten lang nicht geantwortet. Bitte nachsehen, ob dort eine Abfrage offen ist, und das Tablet neu anstecken.", "The tablet did not respond for 5 minutes. Please check for an open prompt on it and reconnect the tablet.")
+        tr(
+            "Das Tablet hat 5 Minuten lang nicht geantwortet. Bitte nachsehen, ob dort eine Abfrage offen ist, und das Tablet neu anstecken.",
+            "The tablet did not respond for 5 minutes. Please check for an open prompt on it and reconnect the tablet.",
+            "平板 5 分钟内未响应。请检查平板是否有等待确认的弹窗，然后重新插拔平板。",
+        )
     } else if (msg.contains("USER_RESTRICTED") || msg.contains("INSTALL_FAILED_ABORTED")) && samsung {
-        tr("Samsung blockiert die Installation. Bitte „Auto Blocker“ ausschalten (Einstellungen → Sicherheit und Datenschutz → Auto Blocker), dort auch das automatische Wiedereinschalten, und das Tablet neu anstecken.", "Samsung blocks the installation. Please turn off “Auto Blocker” (Settings → Security and privacy → Auto Blocker), including “Turn on automatically”, and reconnect the tablet.")
+        tr(
+            "Samsung blockiert die Installation. Bitte „Auto Blocker“ ausschalten (Einstellungen → Sicherheit und Datenschutz → Auto Blocker), dort auch das automatische Wiedereinschalten, und das Tablet neu anstecken.",
+            "Samsung blocks the installation. Please turn off “Auto Blocker” (Settings → Security and privacy → Auto Blocker), including “Turn on automatically”, and reconnect the tablet.",
+            "三星系统阻止了安装。请关闭“自动拦截程序（Auto Blocker）”（设置 → 安全和隐私 → 自动拦截程序），同时关闭其中的“自动开启”，然后重新插拔平板。",
+        )
     } else if msg.contains("USER_RESTRICTED") || msg.contains("INSTALL_FAILED_ABORTED") {
-        tr("Das Tablet erlaubt keine Installation über USB. Bitte eine offene Abfrage auf dem Tablet bestätigen und in den Entwickleroptionen „Über USB installieren“ einschalten, falls es die Option gibt. Danach das Tablet neu anstecken.", "The tablet does not allow installing over USB. Please confirm any open prompt on the tablet and turn on “Install via USB” in the developer options if it exists. Then reconnect the tablet.")
+        tr(
+            "Das Tablet erlaubt keine Installation über USB. Bitte eine offene Abfrage auf dem Tablet bestätigen und in den Entwickleroptionen „Über USB installieren“ einschalten, falls es die Option gibt. Danach das Tablet neu anstecken.",
+            "The tablet does not allow installing over USB. Please confirm any open prompt on the tablet and turn on “Install via USB” in the developer options if it exists. Then reconnect the tablet.",
+            "平板不允许通过 USB 安装应用。请在平板上确认弹出的安装提示，并在开发者选项中开启“USB 安装”（如有该选项），然后重新插拔平板。",
+        )
     } else {
-        tr("Die App konnte nicht installiert werden. Details: Menü → „Einstellungen und Log öffnen“.", "The app could not be installed. Details: menu → “Open settings and log”.")
+        tr(
+            "Die App konnte nicht installiert werden. Details: Menü → „Einstellungen und Log öffnen“.",
+            "The app could not be installed. Details: menu → “Open settings and log”.",
+            "无法安装应用。详情请查看：菜单 →“打开设置与日志”。",
+        )
     }
 }
 
@@ -144,24 +172,26 @@ fn ask_new_device(serial: &str, name: &str) {
     state::set_status(tr(
         "Neues Gerät erkannt – im Menü unter „Geräte“ bestätigen",
         "New device detected – confirm under “Devices” in the menu",
+        "检测到新设备 – 请在菜单的“设备”中确认",
     ));
     log!("Neues Gerät {serial} ({name}) – warte auf Zustimmung");
     notify::show(notify::Toast {
-        title: tr("Neues Gerät erkannt", "New device detected").to_string(),
+        title: tr("Neues Gerät erkannt", "New device detected", "检测到新设备").to_string(),
         text: format!(
             "{name}\n{}",
             tr(
                 "Als zweiten Bildschirm verwenden? Dafür wird die USBCD-App darauf installiert.",
-                "Use it as a second screen? This installs the USBCD app on it."
+                "Use it as a second screen? This installs the USBCD app on it.",
+                "要将其用作第二块屏幕吗？这会在该设备上安装 USBCD 应用。",
             )
         ),
         actions: vec![
             (
-                tr("Als Bildschirm verwenden", "Use as screen").to_string(),
+                tr("Als Bildschirm verwenden", "Use as screen", "用作屏幕").to_string(),
                 format!("device?act=use&serial={serial}"),
             ),
             (
-                tr("Nie für dieses Gerät", "Never for this device").to_string(),
+                tr("Nie für dieses Gerät", "Never for this device", "永不用于此设备").to_string(),
                 format!("device?act=never&serial={serial}"),
             ),
         ],
@@ -249,10 +279,11 @@ pub fn run(cfg: Config) {
         if launch_req && list.is_empty() {
             notify::once(
                 "nolaunch",
-                tr("Kein Tablet gefunden", "No tablet found"),
+                tr("Kein Tablet gefunden", "No tablet found", "未找到平板"),
                 tr(
                     "Bitte das Tablet per USB-C anschließen. Beim ersten Mal am Tablet 7× auf „Buildnummer“ tippen und in den Entwickleroptionen „USB-Debugging“ einschalten. Samsung: „Auto Blocker“ samt automatischem Wiedereinschalten ausschalten.",
                     "Please connect the tablet via USB-C. The first time, tap “Build number” 7 times on the tablet and turn on “USB debugging” in the developer options. Samsung: turn off “Auto Blocker” and “Turn on automatically”.",
+                    "请通过 USB-C 连接平板。首次使用请在平板连续点击“版本号” 7 次，并在开发者选项中开启“USB 调试”。三星平板还需关闭“自动拦截程序”及其自动开启。",
                 ),
                 Duration::from_secs(5),
             );
@@ -281,10 +312,11 @@ fn forget_unplugged(devs: &mut HashMap<String, Dev>, list: &[adb::Device], monit
                 log!("Tablet {s} abgezogen");
                 notify::once(
                     "disconnected",
-                    tr("Tablet getrennt", "Tablet disconnected"),
+                    tr("Tablet getrennt", "Tablet disconnected", "平板已断开连接"),
                     tr(
                         "Der Tablet-Monitor wurde entfernt.",
                         "The tablet monitor has been removed.",
+                        "平板虚拟显示器已移除。",
                     ),
                     Duration::from_secs(30),
                 );
@@ -384,7 +416,11 @@ fn visit(
     let launch = st.launch;
     if launch {
         log!("Tablet {} angeschlossen – starte App", d.serial);
-        state::set_status(tr("Tablet wird verbunden …", "Connecting tablet …"));
+        state::set_status(tr(
+            "Tablet wird verbunden …",
+            "Connecting tablet …",
+            "正在连接平板 …",
+        ));
     }
     let outcome = session::run(&config::current(), adb, &d.serial, launch);
     st.launch = false;
@@ -401,6 +437,7 @@ fn report_state(d: &adb::Device, st: &mut Dev, known: bool) {
             state::set_status(tr(
                 "Auf dem Tablet USB-Debugging erlauben",
                 "Allow USB debugging on the tablet",
+                "请在平板上允许 USB 调试",
             ));
             // bekanntes Tablet: deutlich hinweisen; fremdes Gerät: nur leise
             notify::once(
@@ -409,14 +446,23 @@ fn report_state(d: &adb::Device, st: &mut Dev, known: bool) {
                     tr(
                         "Tablet erkannt – bitte erlauben",
                         "Tablet detected – please allow",
+                        "检测到平板 – 请允许调试",
                     )
                 } else {
-                    tr("Android-Gerät erkannt", "Android device detected")
+                    tr("Android-Gerät erkannt", "Android device detected", "检测到安卓设备")
                 },
                 if known {
-                    tr("Auf dem Tablet „USB-Debugging zulassen?“ mit „Immer von diesem Computer zulassen“ bestätigen.", "On the tablet, confirm “Allow USB debugging?” with “Always allow from this computer”.")
+                    tr(
+                        "Auf dem Tablet „USB-Debugging zulassen?“ mit „Immer von diesem Computer zulassen“ bestätigen.",
+                        "On the tablet, confirm “Allow USB debugging?” with “Always allow from this computer”.",
+                        "请在平板弹出的“允许 USB 调试吗？”中勾选“一律允许使用这台计算机进行调试”并确认。",
+                    )
                 } else {
-                    tr("Um es als Bildschirm zu nutzen: auf dem Gerät „USB-Debugging zulassen?“ bestätigen. Sonst einfach ignorieren.", "To use it as a screen: confirm “Allow USB debugging?” on the device. Otherwise just ignore this.")
+                    tr(
+                        "Um es als Bildschirm zu nutzen: auf dem Gerät „USB-Debugging zulassen?“ bestätigen. Sonst einfach ignorieren.",
+                        "To use it as a screen: confirm “Allow USB debugging?” on the device. Otherwise just ignore this.",
+                        "若要将其用作屏幕，请在设备上确认“允许 USB 调试吗？”，否则直接忽略即可。",
+                    )
                 },
                 Duration::from_secs(600),
             );
@@ -467,6 +513,7 @@ fn switch_off(adb: &Adb, serial: &str, st: &mut Dev, monitor: &mut Monitor) {
     state::set_status(tr(
         "Tablet ausgeschaltet – Menü → „Tablet wieder einschalten“",
         "Tablet switched off – menu → “Switch tablet back on”",
+        "平板已关闭 – 菜单 →“重新开启平板”",
     ));
 }
 
@@ -482,9 +529,17 @@ fn ensure_app(adb: &Adb, cfg: &Config, serial: &str, st: &mut Dev) -> Option<u32
                 "installiert"
             };
             let title = if installed.is_some() {
-                tr("USBCD-App wird aktualisiert", "Updating the USBCD app")
+                tr(
+                    "USBCD-App wird aktualisiert",
+                    "Updating the USBCD app",
+                    "正在更新 USBCD 应用",
+                )
             } else {
-                tr("USBCD-App wird installiert", "Installing the USBCD app")
+                tr(
+                    "USBCD-App wird installiert",
+                    "Installing the USBCD app",
+                    "正在安装 USBCD 应用",
+                )
             };
             log!(
                 "Tablet {}: USBCD-App wird {what} (Version {bundled})",
@@ -493,6 +548,7 @@ fn ensure_app(adb: &Adb, cfg: &Config, serial: &str, st: &mut Dev) -> Option<u32
             state::set_status(tr(
                 "USBCD-App wird auf dem Tablet installiert …",
                 "Installing the USBCD app on the tablet …",
+                "正在平板上安装 USBCD 应用 …",
             ));
             notify::once(
                 "installing",
@@ -500,6 +556,7 @@ fn ensure_app(adb: &Adb, cfg: &Config, serial: &str, st: &mut Dev) -> Option<u32
                 tr(
                     "Einen Moment – die App wird auf das Tablet übertragen.",
                     "One moment – the app is being transferred to the tablet.",
+                    "请稍候 – 正在将应用传输并安装到平板。",
                 ),
                 Duration::from_secs(60),
             );
@@ -540,7 +597,11 @@ fn ensure_app(adb: &Adb, cfg: &Config, serial: &str, st: &mut Dev) -> Option<u32
                     let hint = install_hint(&maker, &msg, timed_out);
                     notify::once(
                         "installfail",
-                        tr("App-Installation fehlgeschlagen", "App installation failed"),
+                        tr(
+                            "App-Installation fehlgeschlagen",
+                            "App installation failed",
+                            "应用安装失败",
+                        ),
                         hint,
                         Duration::from_secs(600),
                     );
@@ -557,12 +618,21 @@ fn app_missing(serial: &str, st: &mut Dev) {
     state::set_status(tr(
         "Tablet angeschlossen – USBCD-App fehlt",
         "Tablet connected – USBCD app missing",
+        "平板已连接 – 缺少 USBCD 应用",
     ));
     if !st.install_failed {
         notify::once(
             "noapp",
-            tr("USBCD-App fehlt auf dem Tablet", "USBCD app missing on the tablet"),
-            tr("Bitte die USBCD-App auf dem Tablet installieren (USBCD-Setup erneut ausführen oder Android Studio → Run).", "Please install the USBCD app on the tablet (run the USBCD setup again or Android Studio → Run)."),
+            tr(
+                "USBCD-App fehlt auf dem Tablet",
+                "USBCD app missing on the tablet",
+                "平板上缺少 USBCD 应用",
+            ),
+            tr(
+                "Bitte die USBCD-App auf dem Tablet installieren (USBCD-Setup erneut ausführen oder Android Studio → Run).",
+                "Please install the USBCD app on the tablet (run the USBCD setup again or Android Studio → Run).",
+                "请在平板上安装 USBCD 应用（重新运行 USBCD 安装程序，或通过 Android Studio 运行安装）。",
+            ),
             Duration::from_secs(3600),
         );
     }
@@ -587,12 +657,21 @@ fn after_session(
                 state::set_status(tr(
                     "Tablet angeschlossen – Anzeige beendet",
                     "Tablet connected – display stopped",
+                    "平板已连接 – 显示已停止",
                 ));
                 if st.had_session {
                     notify::once(
                         "appclosed",
-                        tr("Tablet-Anzeige beendet", "Tablet display stopped"),
-                        tr("Zum Fortsetzen: USBCD-Symbol → „Auf dem Tablet anzeigen“ oder die USBCD-App auf dem Tablet öffnen.", "To continue: USBCD icon → “Show on tablet”, or open the USBCD app on the tablet."),
+                        tr(
+                            "Tablet-Anzeige beendet",
+                            "Tablet display stopped",
+                            "平板显示已停止",
+                        ),
+                        tr(
+                            "Zum Fortsetzen: USBCD-Symbol → „Auf dem Tablet anzeigen“ oder die USBCD-App auf dem Tablet öffnen.",
+                            "To continue: USBCD icon → “Show on tablet”, or open the USBCD app on the tablet.",
+                            "如需继续：点击托盘 USBCD 图标 →“在平板上显示”，或在平板上重新打开 USBCD 应用。",
+                        ),
                         Duration::from_secs(600),
                     );
                 }
@@ -618,17 +697,23 @@ fn after_session(
             state::set_status(tr(
                 "Tablet ist noch kein eigener Bildschirm",
                 "Tablet is not a separate screen yet",
+                "平板尚未设为独立扩展屏",
             ));
             notify::once_with(
                 "notextended",
-                tr("Tablet ist noch kein eigener Bildschirm", "Tablet is not a separate screen yet"),
+                tr(
+                    "Tablet ist noch kein eigener Bildschirm",
+                    "Tablet is not a separate screen yet",
+                    "平板尚未设为独立扩展屏",
+                ),
                 tr(
                     "Windows spiegelt die Anzeige oder nutzt nur den PC-Bildschirm. „Bildschirme erweitern“ behebt das – wie Windows-Taste + P → Erweitern.",
                     "Windows is mirroring the display or only using the PC screen. “Extend displays” fixes this – like Windows key + P → Extend.",
+                    "Windows 当前处于复制屏幕或仅电脑屏幕模式。点击“扩展屏幕”即可修复（等同于 Win + P → 扩展）。",
                 ),
                 Duration::from_secs(300),
                 vec![(
-                    tr("Bildschirme erweitern", "Extend displays").to_string(),
+                    tr("Bildschirme erweitern", "Extend displays", "扩展屏幕").to_string(),
                     "extend".to_string(),
                 )],
             );
@@ -640,13 +725,19 @@ fn after_session(
             state::set_status(tr(
                 "Tablet kann das Bild nicht anzeigen",
                 "Tablet cannot display the picture",
+                "平板无法显示此画面",
             ));
             notify::once(
                 "unsupported",
-                tr("Tablet kann das Bild nicht anzeigen", "Tablet cannot display the picture"),
+                tr(
+                    "Tablet kann das Bild nicht anzeigen",
+                    "Tablet cannot display the picture",
+                    "平板无法显示此画面",
+                ),
                 tr(
                     "Kein Decoder dieses Tablets kann das Bild vom PC dekodieren, auch nicht in kleinerer Auflösung. Details: Menü → „Einstellungen und Log öffnen“.",
                     "None of this tablet's decoders can decode the picture from the PC, not even at a lower resolution. Details: menu → “Open settings and log”.",
+                    "此平板的所有解码器都无法解码来自电脑的画面（即使降低分辨率）。详情请查看：菜单 →“打开设置与日志”。",
                 ),
                 Duration::from_secs(300),
             );
@@ -657,18 +748,24 @@ fn after_session(
             monitor.force_off();
             st.launch = launch; // beim nächsten Versuch App ggf. erneut starten
             log!("Tablet {}: {e:#}", serial);
-            state::set_status(tr("Fehler – Details im Log", "Error – see log for details"));
+            state::set_status(tr(
+                "Fehler – Details im Log",
+                "Error – see log for details",
+                "出错 – 详情请查看日志",
+            ));
             notify::once(
                 "failed",
                 tr(
                     "USBCD: Übertragung fehlgeschlagen",
                     "USBCD: transmission failed",
+                    "USBCD：传输失败",
                 ),
                 &format!(
                     "{e}\n{}",
                     tr(
                         "Neuer Versuch in 15 s. Details: Menü → „Einstellungen und Log öffnen“.",
-                        "Retrying in 15 s. Details: menu → “Open settings and log”."
+                        "Retrying in 15 s. Details: menu → “Open settings and log”.",
+                        "将在 15 秒后重试。详情请查看：菜单 →“打开设置与日志”。",
                     )
                 ),
                 Duration::from_secs(300),
@@ -700,8 +797,11 @@ mod tests {
             "Failure [INSTALL_FAILED_INSUFFICIENT_STORAGE: Requested internal only, but not enough space]",
         ] {
             assert!(super::storage_full(m));
-            assert!(install_hint("samsung", m, false).contains("Speicher")
-                || install_hint("samsung", m, false).contains("storage"));
+            assert!(
+                install_hint("samsung", m, false).contains("Speicher")
+                    || install_hint("samsung", m, false).contains("storage")
+                    || install_hint("samsung", m, false).contains("存储")
+            );
         }
         assert!(!super::storage_full(blocked));
     }

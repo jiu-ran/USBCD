@@ -196,6 +196,7 @@ impl Default for Config {
             audio_enabled: true,
             audio_device_match: vec![
                 "USBCD Tablet".into(),
+                "USBCD 平板".into(),
                 "Tablet-Lautsprecher".into(),
                 "Tablet Speakers".into(),
                 "VB-Audio Virtual Cable".into(),
@@ -206,6 +207,7 @@ impl Default for Config {
             audio_device_rename: crate::i18n::tr(
                 "USBCD Tablet Lautsprecher",
                 "USBCD Tablet Speakers",
+                "USBCD 平板扬声器",
             )
             .into(),
             volume_mode: Default::default(),
@@ -299,6 +301,9 @@ impl Config {
         }
         if !self.audio_device_match.iter().any(|m| m == "USBCD Tablet") {
             self.audio_device_match.insert(0, "USBCD Tablet".into());
+        }
+        if !self.audio_device_match.iter().any(|m| m == "USBCD 平板") {
+            self.audio_device_match.insert(1, "USBCD 平板".into());
         }
         // Der Paketname landet in adb-Befehlen: nur gültige Android-Paketnamen zulassen
         if !valid_package(&self.android_package) {
