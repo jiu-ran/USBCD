@@ -1,5 +1,7 @@
 //! Mehrsprachigkeit: Deutsch, Chinesisch (vereinfacht) oder Englisch – passend zu Windows.
 
+mod zh;
+
 use std::sync::OnceLock;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -43,11 +45,11 @@ fn detect_lang() -> Lang {
     }
 }
 
-/// Text in der Sprache von Windows (Deutsch, Englisch, Chinesisch).
-pub fn tr<'a>(de: &'a str, en: &'a str, zh: &'a str) -> &'a str {
+/// Text in der Sprache von Windows (Deutsch, Englisch, oder Chinesisch per Nachschlagetabelle).
+pub fn tr<'a>(de: &'a str, en: &'a str) -> &'a str {
     match current() {
         Lang::De => de,
+        Lang::Zh => zh::translate(en).unwrap_or(en),
         Lang::En => en,
-        Lang::Zh => zh,
     }
 }

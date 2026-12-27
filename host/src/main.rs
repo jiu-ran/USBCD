@@ -212,7 +212,7 @@ fn main() {
     camera::init();
     update::cleanup();
     update::start(args.iter().any(|a| a == "--update-test"));
-    state::set_status(tr("Wird vorbereitet …", "Getting ready …", "正在准备 …"));
+    state::set_status(tr("Wird vorbereitet …", "Getting ready …"));
 
     // Vorbereitung und Tablet-Erkennung im Hintergrund – das Symbol erscheint sofort
     let worker_cfg = cfg.clone();
@@ -247,33 +247,14 @@ fn prepare(cfg: &Config) {
         Ok(true) => {}
         Ok(false) => notify::once(
             "ffmpeg",
-            tr(
-                "USBCD: Bildübertragung nicht möglich",
-                "USBCD: cannot transmit the picture",
-                "USBCD：无法传输画面",
-            ),
-            tr(
-                "Die mitgelieferte FFmpeg-Version ist zu alt. Bitte das USBCD-Setup neu bauen und installieren.",
-                "The bundled FFmpeg version is too old. Please rebuild and reinstall the USBCD setup.",
-                "内置的 FFmpeg 版本过旧，请重新构建并安装 USBCD 安装程序。",
-            ),
+            tr("USBCD: Bildübertragung nicht möglich", "USBCD: cannot transmit the picture"),
+            tr("Die mitgelieferte FFmpeg-Version ist zu alt. Bitte das USBCD-Setup neu bauen und installieren.", "The bundled FFmpeg version is too old. Please rebuild and reinstall the USBCD setup."),
             Duration::from_secs(3600),
         ),
         Err(e) => notify::once(
             "ffmpeg",
-            tr(
-                "USBCD: Bildübertragung nicht möglich",
-                "USBCD: cannot transmit the picture",
-                "USBCD：无法传输画面",
-            ),
-            &format!(
-                "{} ({e})",
-                tr(
-                    "FFmpeg fehlt. Bitte das USBCD-Setup erneut ausführen.",
-                    "FFmpeg is missing. Please run the USBCD setup again.",
-                    "缺少 FFmpeg，请重新运行 USBCD 安装程序。",
-                )
-            ),
+            tr("USBCD: Bildübertragung nicht möglich", "USBCD: cannot transmit the picture"),
+            &format!("{} ({e})", tr("FFmpeg fehlt. Bitte das USBCD-Setup erneut ausführen.", "FFmpeg is missing. Please run the USBCD setup again.")),
             Duration::from_secs(3600),
         ),
     }
@@ -291,11 +272,7 @@ fn prepare(cfg: &Config) {
             log!("Hilfsdienst: {e:#}");
             notify::once(
                 "helper",
-                tr(
-                    "USBCD: Hilfsdienst fehlt",
-                    "USBCD: helper service missing",
-                    "USBCD：缺少辅助服务",
-                ),
+                tr("USBCD: Hilfsdienst fehlt", "USBCD: helper service missing"),
                 &format!("{e}"),
                 Duration::from_secs(3600),
             );
@@ -311,6 +288,5 @@ fn waiting() -> &'static str {
     tr(
         "Wartet auf Tablet (per USB-C anschließen)",
         "Waiting for tablet (connect via USB-C)",
-        "等待平板连接（请通过 USB-C 连接）",
     )
 }

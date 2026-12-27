@@ -107,8 +107,7 @@ fn connect_hello(cfg: &Config, launched: bool) -> Result<(TcpStream, Hello)> {
                                 "{}: {e}",
                                 tr(
                                     "Ungültige Display-Daten vom Tablet",
-                                    "Invalid display data from the tablet",
-                                    "来自平板的显示参数无效"
+                                    "Invalid display data from the tablet"
                                 )
                             );
                         }
@@ -122,8 +121,7 @@ fn connect_hello(cfg: &Config, launched: bool) -> Result<(TcpStream, Hello)> {
                     "{}",
                     tr(
                         "Die USBCD-App auf dem Tablet ist veraltet – bitte das Tablet neu anstecken, dann wird sie aktualisiert",
-                        "The USBCD app on the tablet is outdated – please reconnect the tablet so it gets updated",
-                        "平板上的 USBCD 应用版本过旧 – 请重新插拔平板以自动更新"
+                        "The USBCD app on the tablet is outdated – please reconnect the tablet so it gets updated"
                     )
                 ),
                 Err(AuthError::Rejected) => {
@@ -137,8 +135,7 @@ fn connect_hello(cfg: &Config, launched: bool) -> Result<(TcpStream, Hello)> {
                             "{}",
                             tr(
                                 "Die USBCD-App auf dem Tablet lehnt die Anmeldung ab. Bitte die App auf dem Tablet schließen und das Tablet neu anstecken.",
-                                "The USBCD app on the tablet rejects the sign-in. Please close the app on the tablet and reconnect the tablet.",
-                                "平板上的 USBCD 应用拒绝了连接验证。请在平板上关闭应用后重新插拔平板。"
+                                "The USBCD app on the tablet rejects the sign-in. Please close the app on the tablet and reconnect the tablet."
                             )
                         );
                     }
@@ -147,8 +144,7 @@ fn connect_hello(cfg: &Config, launched: bool) -> Result<(TcpStream, Hello)> {
                     "{}",
                     tr(
                         "Sicherheitswarnung: Eine andere App auf dem Tablet gibt sich als USBCD aus. Es wurde nichts übertragen. Bitte unbekannte Apps auf dem Tablet prüfen.",
-                        "Security warning: another app on the tablet pretends to be USBCD. Nothing was transmitted. Please check the tablet for unknown apps.",
-                        "安全警告：平板上有其他应用冒充 USBCD，已阻止任何数据传输，请检查平板上的未知应用。"
+                        "Security warning: another app on the tablet pretends to be USBCD. Nothing was transmitted. Please check the tablet for unknown apps."
                     )
                 ),
             }
@@ -164,8 +160,7 @@ fn connect_hello(cfg: &Config, launched: bool) -> Result<(TcpStream, Hello)> {
                 "{}",
                 tr(
                     "Die USBCD-App auf dem Tablet antwortet nicht – ist das Tablet entsperrt?",
-                    "The USBCD app on the tablet does not respond – is the tablet unlocked?",
-                    "平板上的 USBCD 应用无响应 – 请确认平板已解锁"
+                    "The USBCD app on the tablet does not respond – is the tablet unlocked?"
                 )
             );
         }
@@ -495,19 +490,18 @@ fn run_inner(cfg: &Config, adb: &Adb, serial: &str, launch: bool) -> Result<()> 
     let bitrate = video::bitrate_for(cfg, sw, sh, fps, codec);
     crate::state::set_status(&format!(
         "{}: {name} · {sw}×{sh} · {fps} Hz",
-        crate::i18n::tr("Verbunden", "Connected", "已连接")
+        crate::i18n::tr("Verbunden", "Connected")
     ));
     crate::notify::once(
         "connected",
-        crate::i18n::tr("Tablet verbunden", "Tablet connected", "平板已连接"),
+        crate::i18n::tr("Tablet verbunden", "Tablet connected"),
         &format!(
-            "{name} · {sw}×{sh} · {fps} Hz\n{}",
+            "{name} · {sw}×{sh} · {fps} Hz\n{} „{}“.",
             crate::i18n::tr(
-                "Ton übers Tablet: Soundeinstellungen → „{spk}“.",
-                "Sound on the tablet: Sound settings → “{spk}”.",
-                "用平板外放声音：声音设置 →“{spk}”。",
-            )
-            .replace("{spk}", &cfg.audio_device_rename),
+                "Ton übers Tablet: Soundeinstellungen →",
+                "Sound on the tablet: Sound settings →"
+            ),
+            cfg.audio_device_rename
         ),
         Duration::from_secs(120),
     );
@@ -657,16 +651,14 @@ fn mirrored_notice() {
         tr(
             "Tablet zeigt eine Kopie des PC-Bildschirms",
             "The tablet shows a copy of the PC screen",
-            "平板正在复制电脑主屏画面",
         ),
         tr(
             "Windows spiegelt die Anzeige („Duplizieren“). Für einen eigenen, zweiten Bildschirm: „Bildschirme erweitern“ – wie Windows-Taste + P → Erweitern.",
             "Windows is mirroring the display (“Duplicate”). For a separate second screen: “Extend displays” – like Windows key + P → Extend.",
-            "Windows 当前处于“复制”模式。如需独立第二块屏幕，请点击“扩展屏幕”（等同于 Win + P → 扩展）。",
         ),
         Duration::from_secs(12 * 3600),
         vec![(
-            tr("Bildschirme erweitern", "Extend displays", "扩展屏幕").to_string(),
+            tr("Bildschirme erweitern", "Extend displays").to_string(),
             "extend".to_string(),
         )],
     );
@@ -685,8 +677,7 @@ fn attach_monitor(cfg: &Config, w: u32, h: u32, hz: u32) -> Result<(display::Vir
                 "{}",
                 crate::i18n::tr(
                     "Der virtuelle Monitor erscheint nicht – display_match in usbcd.toml prüfen",
-                    "The virtual monitor does not appear – check display_match in usbcd.toml",
-                    "虚拟显示器未出现 – 请检查 usbcd.toml 中的 display_match 配置"
+                    "The virtual monitor does not appear – check display_match in usbcd.toml"
                 )
             );
         }
@@ -851,8 +842,7 @@ impl Live {
                 "{}",
                 crate::i18n::tr(
                     "Die Bildübertragung (FFmpeg) bricht ständig ab – encoder = \"software\" in usbcd.toml testen",
-                    "The picture transmission (FFmpeg) keeps stopping – try encoder = \"software\" in usbcd.toml",
-                    "画面传输（FFmpeg）持续中断 – 可尝试在 usbcd.toml 中设置 encoder = \"software\""
+                    "The picture transmission (FFmpeg) keeps stopping – try encoder = \"software\" in usbcd.toml"
                 )
             );
         }
@@ -986,7 +976,7 @@ impl Live {
         );
         crate::state::set_status(&format!(
             "{}: {name} · {}×{} · {} Hz",
-            crate::i18n::tr("Verbunden", "Connected", "已连接"),
+            crate::i18n::tr("Verbunden", "Connected"),
             self.params.width,
             self.params.height,
             self.params.fps

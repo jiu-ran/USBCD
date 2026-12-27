@@ -600,30 +600,24 @@ fn check() {
 fn show_available(r: &Release, silent: bool) {
     let v = &r.version;
     crate::notify::show(crate::notify::Toast {
-        title: tr(
-            "USBCD-Update verfügbar",
-            "USBCD update available",
-            "发现 USBCD 新版本",
-        )
-        .to_string(),
+        title: tr("USBCD-Update verfügbar", "USBCD update available").to_string(),
         text: tr(
             "Version {v} ist erschienen (installiert: {i}).",
             "Version {v} is available (installed: {i}).",
-            "新版本 {v} 已发布（当前已安装：{i}）。",
         )
         .replace("{v}", v)
         .replace("{i}", installed()),
         actions: vec![
             (
-                tr("Jetzt aktualisieren", "Update now", "立即更新").to_string(),
+                tr("Jetzt aktualisieren", "Update now").to_string(),
                 format!("update?act=install&v={v}"),
             ),
             (
-                tr("Was ist neu?", "What's new?", "查看更新内容").to_string(),
+                tr("Was ist neu?", "What's new?").to_string(),
                 format!("update?act=notes&v={v}"),
             ),
             (
-                tr("Version überspringen", "Skip version", "跳过此版本").to_string(),
+                tr("Version überspringen", "Skip version").to_string(),
                 format!("update?act=skip&v={v}"),
             ),
         ],
@@ -686,7 +680,6 @@ fn fail(text: &str, security: bool) {
         tr(
             "USBCD-Update nicht installiert",
             "USBCD update not installed",
-            "未安装 USBCD 更新",
         ),
         text,
         Duration::ZERO,
@@ -699,15 +692,10 @@ fn download_and_run(r: &Release) -> anyhow::Result<()> {
     std::fs::create_dir_all(&dir)?;
     crate::notify::once(
         "updating",
-        tr(
-            "USBCD-Update wird geladen",
-            "Downloading USBCD update",
-            "正在下载 USBCD 更新",
-        ),
+        tr("USBCD-Update wird geladen", "Downloading USBCD update"),
         &tr(
             "Version {v} wird heruntergeladen und geprüft …",
             "Version {v} is being downloaded and verified …",
-            "正在下载并校验版本 {v} …",
         )
         .replace("{v}", &r.version),
         Duration::ZERO,
@@ -720,7 +708,6 @@ fn download_and_run(r: &Release) -> anyhow::Result<()> {
                 tr(
                     "Die Signatur konnte nicht geladen werden. Bitte später erneut versuchen.",
                     "The signature could not be downloaded. Please try again later.",
-                    "无法下载签名文件，请稍后重试。",
                 ),
                 false,
             );
@@ -745,7 +732,6 @@ fn download_and_run(r: &Release) -> anyhow::Result<()> {
             tr(
                 "Das Setup konnte nicht heruntergeladen werden. Bitte später erneut versuchen.",
                 "The setup could not be downloaded. Please try again later.",
-                "无法下载安装程序，请稍后重试。",
             ),
             false,
         );
@@ -761,7 +747,6 @@ fn download_and_run(r: &Release) -> anyhow::Result<()> {
                 tr(
                     "Das heruntergeladene Setup trägt keine gültige Unterschrift des USBCD-Herausgebers und wurde gelöscht. Bitte melde das im USBCD-Projekt auf GitHub.",
                     "The downloaded setup has no valid signature from the USBCD publisher and was deleted. Please report this in the USBCD project on GitHub.",
-                    "下载的安装程序没有有效的发布者签名，已自动删除。请在 GitHub 的 USBCD 项目中反馈。",
                 ),
                 true,
             );
@@ -775,7 +760,6 @@ fn download_and_run(r: &Release) -> anyhow::Result<()> {
             tr(
                 "Das Setup ist nicht neuer als die installierte Version.",
                 "The setup is not newer than the installed version.",
-                "该安装程序的版本并不高于当前已安装版本。",
             ),
             true,
         );
@@ -804,7 +788,6 @@ fn download_and_run(r: &Release) -> anyhow::Result<()> {
                     tr(
                         "Das Setup konnte nicht gestartet werden.",
                         "The setup could not be started.",
-                        "无法启动安装程序。",
                     ),
                     false,
                 );

@@ -217,8 +217,7 @@ pub fn ensure_settings(
             "{SETTINGS_PATH} {}",
             crate::i18n::tr(
                 "nicht gefunden – Virtual Display Driver fehlt – USBCD-Setup erneut ausführen",
-                "not found – Virtual Display Driver missing – run the USBCD setup again",
-                "未找到 – 缺少 Virtual Display Driver，请重新运行 USBCD 安装程序"
+                "not found – Virtual Display Driver missing – run the USBCD setup again"
             )
         )
     })?;
@@ -278,8 +277,7 @@ fn set_state(enable: bool) -> Result<()> {
             "{}",
             crate::i18n::tr(
                 "Virtual Display Driver nicht im Geräte-Manager gefunden – USBCD-Setup erneut ausführen",
-                "Virtual Display Driver not found in Device Manager – run the USBCD setup again",
-                "在设备管理器中未找到 Virtual Display Driver，请重新运行 USBCD 安装程序"
+                "Virtual Display Driver not found in Device Manager – run the USBCD setup again"
             )
         );
     }

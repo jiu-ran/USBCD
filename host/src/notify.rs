@@ -404,7 +404,7 @@ pub fn once_with(
     );
     if problem {
         actions.push((
-            crate::i18n::tr("Log öffnen", "Open log", "打开日志").to_string(),
+            crate::i18n::tr("Log öffnen", "Open log").to_string(),
             "log".to_string(),
         ));
     }

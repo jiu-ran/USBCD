@@ -329,8 +329,7 @@ fn not_running() -> anyhow::Error {
         "{}",
         crate::i18n::tr(
             "Der USBCD-Hilfsdienst läuft nicht – bitte das USBCD-Setup erneut ausführen",
-            "The USBCD helper service is not running – please run the USBCD setup again",
-            "USBCD 辅助服务未运行 – 请重新运行 USBCD 安装程序"
+            "The USBCD helper service is not running – please run the USBCD setup again"
         )
     )
 }
@@ -378,8 +377,7 @@ pub fn call(cmd: &str) -> Result<String> {
             "{}",
             crate::i18n::tr(
                 "Sicherheitswarnung: Ein fremdes Programm gibt sich als USBCD-Hilfsdienst aus",
-                "Security warning: another program pretends to be the USBCD helper service",
-                "安全警告：有其他程序冒充 USBCD 辅助服务"
+                "Security warning: another program pretends to be the USBCD helper service"
             )
         );
     }
@@ -634,7 +632,6 @@ pub fn install() -> Result<()> {
     let mut desc = wide(crate::i18n::tr(
         "Schaltet für USBCD den virtuellen Tablet-Monitor ein und aus. Nimmt nur feste Befehle der installierten USBCD.exe an.",
         "Turns the virtual tablet monitor on and off for USBCD. Accepts only fixed commands from the installed USBCD.exe.",
-        "为 USBCD 开启或关闭虚拟平板显示器，仅接受已安装的 USBCD.exe 发出的固定指令。",
     ));
     unsafe {
         let scm = OpenSCManagerW(null(), null(), SC_MANAGER_ALL_ACCESS);

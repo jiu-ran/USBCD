@@ -471,8 +471,7 @@ fn find_endpoint(patterns: &[String], en: &Enumerator) -> Result<Endpoint> {
             "{} ({patterns:?})",
             crate::i18n::tr(
                 "kein Tablet-Lautsprecher gefunden – VB-CABLE fehlt, USBCD-Setup erneut ausführen",
-                "no tablet speaker found – VB-CABLE missing, run the USBCD setup again",
-                "未找到平板扬声器 – 缺少 VB-CABLE，请重新运行 USBCD 安装程序"
+                "no tablet speaker found – VB-CABLE missing, run the USBCD setup again"
             )
         );
     };

@@ -68,7 +68,7 @@ jobs:
           powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\installer\build-installer.ps1 -NonInteractive
 
       - name: Upload installer artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: USBCD-Setup-zh-CN
           path: |
@@ -78,7 +78,7 @@ jobs:
 
       - name: Upload build log on failure
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: build-log
           path: installer/build.log

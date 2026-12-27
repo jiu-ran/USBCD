@@ -207,7 +207,6 @@ impl Default for Config {
             audio_device_rename: crate::i18n::tr(
                 "USBCD Tablet Lautsprecher",
                 "USBCD Tablet Speakers",
-                "USBCD 平板扬声器",
             )
             .into(),
             volume_mode: Default::default(),

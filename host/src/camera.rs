@@ -272,13 +272,9 @@ pub fn labels(cams: &[CamChoice]) -> Vec<String> {
         .iter()
         .map(|c| {
             let base = if c.front {
-                tr(
-                    "Frontkamera (Selfie)",
-                    "Front camera (selfie)",
-                    "前置摄像头（自拍）",
-                )
+                tr("Frontkamera (Selfie)", "Front camera (selfie)")
             } else {
-                tr("Rückkamera", "Rear camera", "后置摄像头")
+                tr("Rückkamera", "Rear camera")
             };
             // nur eine Kamera auf dieser Seite: keine Brennweite nötig
             if cams.iter().filter(|o| o.front == c.front).count() < 2 {
@@ -286,14 +282,9 @@ pub fn labels(cams: &[CamChoice]) -> Vec<String> {
             }
             match c.mm {
                 Some(mm) if mm <= 18 => {
-                    format!(
-                        "{base} – {} ({mm} mm)",
-                        tr("Ultraweitwinkel", "ultra-wide", "超广角")
-                    )
+                    format!("{base} – {} ({mm} mm)", tr("Ultraweitwinkel", "ultra-wide"))
                 }
-                Some(mm) if mm >= 45 => {
-                    format!("{base} – {} ({mm} mm)", tr("Tele", "telephoto", "长焦"))
-                }
+                Some(mm) if mm >= 45 => format!("{base} – {} ({mm} mm)", tr("Tele", "telephoto")),
                 Some(mm) => format!("{base} ({mm} mm)"),
                 None => base.to_string(),
             }
@@ -409,15 +400,10 @@ pub fn on_tablet_state(payload: &[u8]) {
     if state == TabletCam::Denied {
         crate::notify::once(
             "camdenied",
-            tr(
-                "Kamerazugriff am Tablet verweigert",
-                "Camera access denied on the tablet",
-                "平板已拒绝相机权限",
-            ),
+            tr("Kamerazugriff am Tablet verweigert", "Camera access denied on the tablet"),
             tr(
                 "Damit die Webcam ein Bild zeigt: am Tablet Einstellungen → Apps → USBCD → Berechtigungen → Kamera erlauben.",
                 "For the webcam to show a picture: on the tablet, open Settings → Apps → USBCD → Permissions and allow Camera.",
-                "要使摄像头显示画面，请在平板上打开：设置 → 应用 → USBCD → 权限 → 允许相机。",
             ),
             Duration::from_secs(3600),
         );
@@ -672,7 +658,6 @@ mod dll {
                     crate::i18n::tr(
                         "Diese Windows-Version kennt keine virtuellen Kameras (ab Windows 11)",
                         "This Windows version has no virtual cameras (Windows 11 or newer)",
-                        "当前 Windows 版本不支持虚拟摄像头（需要 Windows 11 及以上）",
                     )
                     .to_string()
                 } else {
@@ -750,19 +735,17 @@ fn manager() {
                     if ANNOUNCE.swap(false, Ordering::SeqCst) {
                         crate::notify::once(
                             "camon",
-                            tr("Webcam eingeschaltet", "Webcam turned on", "摄像头已开启"),
+                            tr("Webcam eingeschaltet", "Webcam turned on"),
                             &format!(
-                                "{}{}",
+                                "{} „{}“. {}",
                                 tr(
-                                    "In Teams, Discord, Zoom oder im Browser als Kamera wählen: „{name}“. ",
-                                    "Choose it as the camera in Teams, Discord, Zoom or the browser: “{name}”. ",
-                                    "在 Teams、Discord、Zoom 或浏览器中选择摄像头：“{name}”。",
-                                )
-                                .replace("{name}", camera_name()),
+                                    "In Teams, Discord, Zoom oder im Browser als Kamera wählen:",
+                                    "Choose it as the camera in Teams, Discord, Zoom or the browser:"
+                                ),
+                                camera_name(),
                                 tr(
                                     "Die Kamera des Tablets läuft nur, während eine App sie benutzt.",
-                                    "The tablet camera only runs while an app uses it.",
-                                    "平板摄像头仅在有应用调用时才会运行。",
+                                    "The tablet camera only runs while an app uses it."
                                 )
                             ),
                             Duration::ZERO,
@@ -774,13 +757,12 @@ fn manager() {
                     ANNOUNCE.store(false, Ordering::SeqCst);
                     crate::notify::once(
                         "camera",
-                        tr("Webcam nicht verfügbar", "Webcam not available", "摄像头不可用"),
+                        tr("Webcam nicht verfügbar", "Webcam not available"),
                         &format!(
                             "{}: {e}",
                             tr(
                                 "Die USBCD-Kamera konnte nicht angelegt werden",
-                                "The USBCD camera could not be created",
-                                "无法创建 USBCD 虚拟摄像头"
+                                "The USBCD camera could not be created"
                             )
                         ),
                         Duration::from_secs(600),
@@ -845,36 +827,28 @@ fn current_frame(s: &mut St) -> Arc<Vec<u8>> {
 fn placeholder_text(t: &TabletCam, other_cameras: bool) -> (&'static str, &'static str) {
     if crate::state::paused() {
         return (
-            tr("Tablet ausgeschaltet", "Tablet switched off", "平板已关闭"),
+            tr("Tablet ausgeschaltet", "Tablet switched off"),
             tr(
                 "Wieder einschalten: USBCD-Menü › Tablet wieder einschalten",
                 "Switch on again: USBCD menu › Switch tablet back on",
-                "重新开启：USBCD 菜单 › 重新开启平板",
             ),
         );
     }
     match t {
         TabletCam::Disconnected => (
-            tr("Tablet nicht verbunden", "Tablet not connected", "平板未连接"),
+            tr("Tablet nicht verbunden", "Tablet not connected"),
             tr(
                 "Tablet per USB-C mit dem PC verbinden",
                 "Connect the tablet to the PC via USB-C",
-                "请通过 USB-C 数据线将平板连接至电脑",
             ),
         ),
-        TabletCam::Starting | TabletCam::Off | TabletCam::On { .. } => (
-            tr(
-                "Kamera wird gestartet …",
-                "Starting camera …",
-                "正在启动摄像头 …",
-            ),
-            "",
-        ),
+        TabletCam::Starting | TabletCam::Off | TabletCam::On { .. } => {
+            (tr("Kamera wird gestartet …", "Starting camera …"), "")
+        }
         TabletCam::Asking => (
             tr(
                 "Bitte am Tablet den Kamerazugriff erlauben",
                 "Please allow camera access on the tablet",
-                "请在平板上允许访问相机",
             ),
             "",
         ),
@@ -882,31 +856,26 @@ fn placeholder_text(t: &TabletCam, other_cameras: bool) -> (&'static str, &'stat
             tr(
                 "Kamerazugriff am Tablet nicht erlaubt",
                 "Camera access not allowed on the tablet",
-                "平板未授予相机访问权限",
             ),
             tr(
                 "Tablet: Einstellungen › Apps › USBCD › Berechtigungen › Kamera",
                 "Tablet: Settings › Apps › USBCD › Permissions › Camera",
-                "平板：设置 › 应用 › USBCD › 权限 › 相机",
             ),
         ),
         TabletCam::NoFrontCamera if other_cameras => (
             tr(
                 "Dieses Tablet hat keine Frontkamera",
                 "This tablet has no front camera",
-                "此平板没有前置摄像头",
             ),
             tr(
                 "Andere Kamera wählen: USBCD-Menü › Kamera für die Webcam",
                 "Pick another camera: USBCD menu › Camera for the webcam",
-                "选择其他摄像头：USBCD 菜单 › 摄像头选择",
             ),
         ),
         TabletCam::NoFrontCamera => (
             tr(
                 "Dieses Tablet hat keine Frontkamera",
                 "This tablet has no front camera",
-                "此平板没有前置摄像头",
             ),
             "",
         ),
@@ -914,12 +883,10 @@ fn placeholder_text(t: &TabletCam, other_cameras: bool) -> (&'static str, &'stat
             tr(
                 "Tablet-Kamera nicht verfügbar",
                 "Tablet camera not available",
-                "平板摄像头不可用",
             ),
             tr(
                 "Vielleicht benutzt eine andere App auf dem Tablet die Kamera",
                 "Another app on the tablet may be using the camera",
-                "平板上可能有其他应用正在占用摄像头",
             ),
         ),
     }
@@ -993,11 +960,10 @@ fn pipe_server() {
                 if e == ERROR_ACCESS_DENIED {
                     crate::notify::once(
                         "security",
-                        tr("Sicherheitswarnung", "Security warning", "安全警告"),
+                        tr("Sicherheitswarnung", "Security warning"),
                         tr(
                             "Ein anderes Programm belegt den Anschluss der USBCD-Webcam. Die Webcam bleibt aus. Bitte unbekannte Programme prüfen.",
                             "Another program occupies the USBCD webcam connection. The webcam stays off. Please check for unknown programs.",
-                            "有其他程序占用了 USBCD 摄像头通道，摄像头已保持关闭，请检查系统中的未知程序。",
                         ),
                         Duration::from_secs(3600),
                     );
@@ -1385,12 +1351,8 @@ mod tests {
     #[test]
     fn camera_labels() {
         // Sprache hängt am Windows des Testrechners – daher über tr() vergleichen
-        let front = tr(
-            "Frontkamera (Selfie)",
-            "Front camera (selfie)",
-            "前置摄像头（自拍）",
-        );
-        let rear = tr("Rückkamera", "Rear camera", "后置摄像头");
+        let front = tr("Frontkamera (Selfie)", "Front camera (selfie)");
+        let rear = tr("Rückkamera", "Rear camera");
         let one = labels(&[cam("1", true, Some(24)), cam("0", false, Some(26))]);
         assert_eq!(one, [front, rear]);
         let many = labels(&[
@@ -1405,12 +1367,9 @@ mod tests {
             many,
             [
                 front.to_string(),
-                format!(
-                    "{rear} – {} (13 mm)",
-                    tr("Ultraweitwinkel", "ultra-wide", "超广角")
-                ),
+                format!("{rear} – {} (13 mm)", tr("Ultraweitwinkel", "ultra-wide")),
                 format!("{rear} (26 mm)"),
-                format!("{rear} – {} (70 mm)", tr("Tele", "telephoto", "长焦")),
+                format!("{rear} – {} (70 mm)", tr("Tele", "telephoto")),
                 format!("{rear} 1"),
                 format!("{rear} 2"),
             ]
